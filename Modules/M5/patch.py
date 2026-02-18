@@ -49,7 +49,7 @@ def submit_shipment(content: str, weight: float) -> dict[str, Any]:
         "content": content,
         "status": "placed"
     }
-    return shipments[new_id]
+    return {"id": new_id, "shipment": shipments[new_id]}
 
 
 @app.patch("/shipment/update/{id}")
