@@ -24,7 +24,7 @@ def get_latest_shipment() -> dict[str, Any]:
 #    path parameter 👇
 @app.get("/shipment/{id}")
 def get_shipment(id: int) -> dict[str, Any]:
-    # type hint of id 👆 
+    # type hint of id 👆
     # used for validation
     return {
         "id": id,
