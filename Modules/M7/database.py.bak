@@ -1,0 +1,22 @@
+import json
+
+shipments = {}
+
+print("Initializing shipments dictionary...\n", shipments, "\n")
+print("Loading shipments from JSON file...")
+
+with open(r"Modules\M7\shipments.json", "r") as json_file:
+    data = json.load(json_file)
+    for shipment in data:
+        shipments[shipment["id"]] = {
+            "weight": shipment["weight"],
+            "content": shipment["content"],
+            "destination": shipment["destination"],
+            # "client_info": shipment["client_info"],
+            "status": shipment["status"]
+        }
+
+print("Shipments loaded successfully!\n", shipments, "\n")
+print("Current shipments in the system:")
+for i in shipments:
+    print(f"Shipment ID: {i}, Shipment Data: {shipments[i]}")
